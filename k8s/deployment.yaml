@@ -28,7 +28,7 @@ spec:
       containers:
         - name: agent
           # Public image built once by the speaker (scripts/build-and-push.sh rewrites this line).
-          image: us-central1-docker.pkg.dev/SPEAKER_PROJECT_ID/devfest/gemini-agent:1.0.0
+          image: us-central1-docker.pkg.dev/devfest26-517502/devfest/gemini-agent:1.0.0@sha256:170638ca2f9a6f3e50e5db5a2b93b2e130fbd6052cf1850cbcd0cbf507ba6e49
           ports:
             - name: http
               containerPort: 8080
