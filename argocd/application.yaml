@@ -1,0 +1,13 @@
+# Step 2 (Deploy): replace <your-fork-url> with your fork, then apply:
+#   sed "s#<your-fork-url>#https://github.com/YOUR_GITHUB_USER/agent-that-wouldnt-die.git#" \
+#     argocd/application.yaml | kubectl apply -f -
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: {name: gemini-agent, namespace: argocd, labels: {devfest: "true"}}
+spec:
+  project: default
+  source: {repoURL: <your-fork-url>, path: k8s, targetRevision: main}
+  destination: {name: in-cluster, namespace: agent}
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [CreateNamespace=true]

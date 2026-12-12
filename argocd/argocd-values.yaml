@@ -1,0 +1,78 @@
+# Slim Argo CD for one-person codelab clusters on GKE Autopilot.
+# Chart argo/argo-cd 10.20.6 (Argo CD v3.6.4), installed by setup.sh.
+#
+# Autopilot bills what Pods *request*, and gives any container without requests its
+# defaults (0.5 vCPU and 2 GiB for a general-purpose Pod). So every container below,
+# init containers included, has small explicit requests. They respect Autopilot's
+# minimums (50m CPU and 52 MiB per Pod on clusters that support bursting) and its
+# CPU:memory ratio (1 vCPU to between 1 and 6.5 GiB).
+# Total requests: 250m CPU and 576 MiB of memory.
+
+global:
+  additionalLabels:
+    devfest: "true"
+crds:
+  additionalLabels: # CRDs don't pick up global labels
+    devfest: "true"
+
+configs:
+  params:
+    # Serve plain HTTP inside the cluster. kubectl port-forward + Cloud Shell Web
+    # Preview provide the (TLS) path to your browser; nothing is exposed publicly.
+    server.insecure: true
+    # Self-heal backs off when it has to repair the same app repeatedly. Keep the
+    # waits short so every "break it" in the codelab is repaired within seconds.
+    controller.self.heal.backoff.timeout.seconds: 2
+    controller.self.heal.backoff.factor: 2
+    controller.self.heal.backoff.cap.seconds: 10
+    controller.self.heal.backoff.cooldown.seconds: 30
+  cm:
+    # Check Git every ~30 s instead of every 2-3 minutes, so a commit shows up during
+    # the codelab without a webhook (we have no public endpoint to receive one).
+    timeout.reconciliation: 30s
+    timeout.reconciliation.jitter: 5s
+
+# Not needed for the codelab: off to save cost and startup time.
+dex:
+  enabled: false
+notifications:
+  enabled: false
+redis-ha:
+  enabled: false
+applicationSet:
+  replicas: 0 # the chart has no on/off switch; zero replicas means no Pod and no cost
+  resources:
+    requests: {cpu: 50m, memory: 64Mi}
+    limits: {cpu: 100m, memory: 128Mi}
+
+controller:
+  replicas: 1
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {cpu: 500m, memory: 512Mi}
+
+server:
+  replicas: 1
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {cpu: 250m, memory: 256Mi}
+
+repoServer:
+  replicas: 1
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {cpu: 500m, memory: 256Mi}
+  copyutil: # init container
+    resources:
+      requests: {cpu: 50m, memory: 64Mi}
+      limits: {cpu: 100m, memory: 64Mi}
+
+redis:
+  resources:
+    requests: {cpu: 50m, memory: 64Mi}
+    limits: {cpu: 100m, memory: 128Mi}
+
+redisSecretInit: # short-lived Job that creates the Redis password
+  resources:
+    requests: {cpu: 50m, memory: 64Mi}
+    limits: {cpu: 100m, memory: 128Mi}

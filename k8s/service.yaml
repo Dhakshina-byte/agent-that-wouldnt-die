@@ -1,0 +1,18 @@
+# ClusterIP only: no public IP, no load balancer bill.
+# Reach it with: kubectl -n agent port-forward svc/gemini-agent 8080:80
+apiVersion: v1
+kind: Service
+metadata:
+  name: gemini-agent
+  namespace: agent
+  labels:
+    app: gemini-agent
+    devfest: "true"
+spec:
+  type: ClusterIP
+  selector:
+    app: gemini-agent
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

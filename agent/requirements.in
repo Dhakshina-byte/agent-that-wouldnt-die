@@ -1,0 +1,4 @@
+# Direct dependencies. requirements.txt is generated from this file with:
+#   uv pip compile requirements.in --python-version 3.13 \
+#     --python-platform x86_64-manylinux_2_28 --generate-hashes -o requirements.txt
+google-adk==2.16.0

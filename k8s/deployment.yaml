@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gemini-agent
+  namespace: agent
+  labels:
+    app: gemini-agent
+    devfest: "true"
+spec:
+  replicas: 1 # Step 3 (Ship): change this number, commit, and watch Argo CD sync it.
+  revisionHistoryLimit: 2
+  selector:
+    matchLabels:
+      app: gemini-agent
+  template:
+    metadata:
+      labels:
+        app: gemini-agent
+        devfest: "true"
+    spec:
+      serviceAccountName: gemini-agent # Workload Identity: this KSA is granted Gemini access
+      terminationGracePeriodSeconds: 5
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: agent
+          # Public image built once by the speaker (scripts/build-and-push.sh rewrites this line).
+          image: us-central1-docker.pkg.dev/SPEAKER_PROJECT_ID/devfest/gemini-agent:1.0.0
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: GEMINI_MODEL
+              value: gemini-3.8-flash
+            - name: GOOGLE_CLOUD_LOCATION
+              value: global # Gemini 3.8 Flash is served from the global endpoint
+            - name: GOOGLE_GENAI_USE_ENTERPRISE
+              value: "true" # use Gemini on Google Cloud (Workload Identity), not an API key
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          # Autopilot bills requests, so keep them small and explicit.
+          resources:
+            requests:
+              cpu: 200m
+              memory: 512Mi
+              ephemeral-storage: 100Mi
+            limits:
+              cpu: "1" # lets the Pod burst while Python starts (on clusters that support bursting)
+              memory: 512Mi
+              ephemeral-storage: 200Mi
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 2
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 50Mi
