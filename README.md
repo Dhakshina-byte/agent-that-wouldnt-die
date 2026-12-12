@@ -28,7 +28,7 @@ Open [Cloud Shell](https://shell.cloud.google.com) and run:
 
 ```bash
 gcloud config set project YOUR_PROJECT_ID
-git clone https://github.com/SPEAKER_GITHUB_USER/agent-that-wouldnt-die.git
+git clone https://github.com/KaveeshaG/agent-that-wouldnt-die.git
 cd agent-that-wouldnt-die
 ./setup.sh
 ```
@@ -127,7 +127,7 @@ In Cloud Shell, click **Web Preview** (the eye icon, top right) → **Change por
 
 ### Step 2 · Deploy (4–12 min)
 
-**1. Fork this repo.** Open <https://github.com/SPEAKER_GITHUB_USER/agent-that-wouldnt-die> → **Fork**.
+**1. Fork this repo.** Open <https://github.com/KaveeshaG/agent-that-wouldnt-die> → **Fork**.
 - Keep the name `agent-that-wouldnt-die` and keep the fork **public**: Argo CD reads it without credentials.
 - **Untick "Copy the `main` branch only"** so you also get the checkpoint branches.
 
@@ -336,7 +336,7 @@ Autopilot bills the CPU and memory that Pods **request**. That's why every conta
 | Argo CD (controller, repo-server, server, redis) | 250m CPU, 576 MiB | US$0.014 |
 | The agent, 1 replica | 200m CPU, 512 MiB | US$0.011 |
 | The agent, 3 replicas (after Step 3) | 600m CPU, 1.5 GiB | US$0.034 |
-| Autopilot cluster management fee | n/a | US$0.10 (the GKE free tier's US$74.40 monthly credit covers one Autopilot cluster per billing account) |
+| Autopilot cluster management fee | n/a | US$0.10 (the GKE free tier gives each billing account US$74.40 of cluster-fee credit per month, enough for one cluster all month or several short-lived ones) |
 | Gemini 3.8 Flash | n/a | ~US$0.002–0.005 per chat message (US$1.50 per million input tokens, US$7.50 per million output) |
 
 Unit prices: US$0.0445 per vCPU-hour and US$0.004922 per GiB-hour.
@@ -344,7 +344,7 @@ Unit prices: US$0.0445 per vCPU-hour and US$0.004922 per GiB-hour.
 **For a 2-hour session:**
 - Pods: under US$0.10.
 - Gemini: a few cents.
-- Cluster fee: US$0.20, or US$0 if the free tier covers your cluster.
+- Cluster fee: US$0.20, or US$0 if your billing account's free-tier credit isn't already used up by other clusters.
 - **Total: about US$0.15–0.40.**
 
 **Forgetting `./cleanup.sh` costs about US$3.50 a day**, so please run it.

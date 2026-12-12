@@ -230,7 +230,7 @@ Step 1, Connect:
   Password: kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d; echo
 
 Cost: up to about US\$0.15 an hour while the cluster exists (US\$0.10 of it is the cluster
-fee, which the GKE free tier covers for one cluster per billing account). Run ./cleanup.sh when done.
+fee, which the GKE free tier's US\$74.40 monthly credit usually covers). Run ./cleanup.sh when done.
 EOF
 }
 

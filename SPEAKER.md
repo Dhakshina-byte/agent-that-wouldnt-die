@@ -19,8 +19,8 @@ Run this once, after `./scripts/build-and-push.sh` has pinned the image in `k8s/
 cd agent-that-wouldnt-die
 
 # 1. Fill in your GitHub username everywhere (README clone and fork links).
-GH=your-github-username
-grep -rl --exclude=SPEAKER.md SPEAKER_GITHUB_USER . | xargs sed -i.bak "s/SPEAKER_GITHUB_USER/${GH}/g" && find . -name '*.bak' -delete
+GH=KaveeshaG
+grep -rl --exclude=SPEAKER.md KaveeshaG . | xargs sed -i.bak "s/KaveeshaG/${GH}/g" && find . -name '*.bak' -delete
 
 # 2. First commit on main.
 git init -b main
@@ -174,7 +174,7 @@ The agent itself was tested against Gemini 3.8 Flash on the global endpoint. It 
 
 ## Spare clusters
 
-Spares cover attendees whose setup fails (billing, quota, a corporate account). Create them in **your** project the day before. Each costs about US$0.11 an hour; the free tier covers the fee of only one cluster per billing account.
+Spares cover attendees whose setup fails (billing, quota, a corporate account). Create them in **your** project the day before. Each costs about US$0.11 an hour, of which US$0.10 is the cluster fee. The GKE free tier gives each billing account US$74.40 of cluster-fee credit per month (Autopilot and zonal clusters), so a few clusters for a few hours are usually fully covered. You pay only for the Pods.
 
 ```bash
 gcloud config set project YOUR_SPEAKER_PROJECT
