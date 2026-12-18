@@ -381,7 +381,6 @@ scripts/port-forward.sh     self-reconnecting tunnels to both UIs
 scripts/catch-up.sh         jump to the end of Step 2
 scripts/build-and-push.sh   (speaker) build and publish the public image
 scripts/budget-alert.sh     (speaker) US$10 budget with 50/90/100% alerts
-SPEAKER.md                  demo script and event checklist
 ```
 
 Versions: GKE Autopilot (Regular channel), Argo CD Helm chart 10.20.6 (Argo CD v3.6.4), google-adk 2.16.0, Python 3.13, Gemini model `gemini-3.8-flash`.
