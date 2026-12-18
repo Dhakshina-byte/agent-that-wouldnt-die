@@ -7,7 +7,7 @@ metadata:
     app: gemini-agent
     devfest: "true"
 spec:
-  replicas: 1 # Step 3 (Ship): change this number, commit, and watch Argo CD sync it.
+  replicas: 3 # Step 3 (Ship): change this number, commit, and watch Argo CD sync it.
   revisionHistoryLimit: 2
   selector:
     matchLabels:
